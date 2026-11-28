@@ -246,5 +246,20 @@ body.tv .empty { color:#6b8278; }
   .medal { min-width:0; padding:8px 14px; box-shadow:none; border:1px solid var(--line); border-top:6px solid; }
   .medal .who { font-size:16pt; }
   .medal .sub { font-size:10pt; }
-  @page { size:A4 landscape; margin:12mm; }
+  /* 파트(개인 남자·개인 여자·단체 남자·단체 여자·클럽)마다 새 쪽에서 시작한다 */
+  #rank > div[id]:not([hidden]) ~ div[id], #rank tbody + tbody, .award + .award { break-before:page; }
+  /* 새 쪽 맨 위라 화면에서 파트 사이를 띄우던 여백은 뺀다 */
+  #rank > div[id]:not([hidden]) ~ div h3, .award h3 { margin-top:0; }
+  #rank tbody + tbody tr.div-head td { padding-top:18px; }
+  /* 세로 용지는 폭이 좁아 화면 크기 글씨로는 오른쪽 칸이 잘린다. 글씨·여백을 줄이고 긴 이름은 띄어쓰기에서 줄을 바꾼다 */
+  /* shortcut: 코스 4개 기준으로 맞춘 크기라 코스가 훨씬 많으면 오른쪽이 잘린다. 그때는 글씨를 더 줄이거나 가로 용지로 */
+  #rank th, #rank td, .award td, #rank #club-table td:last-child:not(:first-child) { font-size:inherit; padding:6px 4px; }
+  #rank th, #rank td, #rank td:first-child { white-space:normal; word-break:keep-all; }
+  /* 띄어쓰기 없는 긴 이름(서귀포시파크골프협회동부지회)은 글자 사이에서라도 끊는다. 안 끊으면 표가 종이보다 넓어져 오른쪽 칸이 잘린다 */
+  #rank td:not(:first-child) { overflow-wrap:anywhere; } /* 순위 칸은 '1위 (연장전)' 이 낱말 중간에서 끊기지 않게 뺀다 */
+  #team-table { font-size:10pt; } /* 칸이 가장 많은 표라 한 단계 더 작게 */
+  .members { white-space:nowrap; }
+  /* 화면에서 잰 첫 칸 너비(--c1)는 종이에서 안 맞아 이름 칸이 옆 칸을 덮는다. 종이는 스크롤이 없으니 붙이지 않는다 */
+  #rank tr:not(.div-head) > :nth-child(-n+2) { position:static; }
+  @page { size:A4 portrait; margin:12mm; }
 }
