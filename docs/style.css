@@ -254,7 +254,9 @@ body.tv .empty { color:#6b8278; }
   /* 세로 용지는 폭이 좁아 화면 크기 글씨로는 오른쪽 칸이 잘린다. 글씨·여백을 줄이고 긴 이름은 띄어쓰기에서 줄을 바꾼다 */
   /* shortcut: 코스 4개 기준으로 맞춘 크기라 코스가 훨씬 많으면 오른쪽이 잘린다. 그때는 글씨를 더 줄이거나 가로 용지로 */
   #rank th, #rank td, .award td, #rank #club-table td:last-child:not(:first-child) { font-size:inherit; padding:6px 4px; }
-  #rank th, #rank td { white-space:normal; word-break:keep-all; }
+  #rank th, #rank td, #rank td:first-child { white-space:normal; word-break:keep-all; }
+  /* 띄어쓰기 없는 긴 이름(서귀포시파크골프협회동부지회)은 글자 사이에서라도 끊는다. 안 끊으면 표가 종이보다 넓어져 오른쪽 칸이 잘린다 */
+  #rank td:not(:first-child) { overflow-wrap:anywhere; } /* 순위 칸은 '1위 (연장전)' 이 낱말 중간에서 끊기지 않게 뺀다 */
   #team-table { font-size:10pt; } /* 칸이 가장 많은 표라 한 단계 더 작게 */
   .members { white-space:nowrap; }
   /* 화면에서 잰 첫 칸 너비(--c1)는 종이에서 안 맞아 이름 칸이 옆 칸을 덮는다. 종이는 스크롤이 없으니 붙이지 않는다 */
